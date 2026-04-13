@@ -28,17 +28,29 @@ Ergo testnet node JAR with **EIP-0050** soft-fork support (treeVersion 3, Unsign
 2. Create a `testnet.conf`:
 ```hocon
 ergo {
+  networkType = "testnet"
+  directory = ${user.dir}"/.ergo/testnet/data"
+
   node {
     mining = false
   }
 }
 
 scorex {
-  network {
-    nodeName = "my-testnet-node"
-  }
   restApi {
-    apiKeyHash = ""
+    # Replace with your own Blake2b256 hash (this is hash of "hello")
+    apiKeyHash = "324dcf027dd4a30a932c441f365a25e86b173defa4b8e58948253471b81b72cf"
+    bindAddress = "0.0.0.0:9052"
+  }
+
+  network {
+    bindAddress = "0.0.0.0:9022"
+    magicBytes = [2, 3, 2, 3]
+    knownPeers = [
+      "213.239.193.208:9023",
+      "176.9.15.237:9021",
+      "128.253.41.110:9020"
+    ]
   }
 }
 ```
